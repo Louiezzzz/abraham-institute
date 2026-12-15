@@ -4,9 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <title>Photo Gallery | The Abraham Institute</title>
     <link rel="icon" type="image/png"
-        href="../favicon.png">
+        href="https://mcusercontent.com/76039bf99321fcd74365a99af/images/6f09d06a-045f-92c4-1b90-990443af40e9.png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
 </head>
@@ -225,21 +226,6 @@
     <!-- PAGE SCRIPTS -->
     <script>
 
-        // LOAD SHARED HEADER
-        fetch('../components/header.html')
-            .then(response => response.text())
-            .then(data => {
-                document.getElementById('site-header').innerHTML = data;
-            });
-
-        // LOAD SHARED FOOTER
-        fetch('../components/footer.html')
-            .then(response => response.text())
-            .then(data => {
-                document.getElementById('site-footer').innerHTML = data;
-            });
-
-
         // GALLERY PHOTOGRAPHS
         const galleries = {
 
@@ -350,6 +336,50 @@
         });
 
     </script>
+
+    <script>
+    // DETECT WEBSITE LOCATION
+    const isHomePage = window.location.pathname.endsWith('/abraham-institute/') ||
+                       window.location.pathname.endsWith('/abraham-institute/index.html');
+
+    // LOAD HEADER
+    fetch(isHomePage ? 'components/header.html' : '../components/header.html')
+        .then(response => {
+            if (!response.ok) throw new Error('Header could not be loaded');
+            return response.text();
+        })
+        .then(html => {
+            document.getElementById('site-header').innerHTML = html;
+
+            // ADJUST HEADER LINKS
+            const prefix = isHomePage ? '' : '../';
+
+            document.querySelectorAll('#site-header a').forEach(link => {
+                const href = link.getAttribute('href');
+
+                if (href && href.startsWith('../')) {
+                    link.setAttribute('href', prefix + href.substring(3));
+                } else if (href === '/index.html') {
+                    link.setAttribute('href', prefix + 'index.html');
+                }
+            });
+        })
+        .catch(error => console.error(error));
+
+    // LOAD FOOTER
+    fetch(isHomePage ? 'components/footer.html' : '../components/footer.html')
+        .then(response => response.text())
+        .then(data => {
+            document.body.insertAdjacentHTML('beforeend', data);
+        });
+
+    // LOAD SIDEBAR
+    fetch(isHomePage ? 'components/sidebar.html' : '../components/sidebar.html')
+        .then(response => response.text())
+        .then(data => {
+            document.body.insertAdjacentHTML('beforeend', data);
+        });
+</script>
 
 </body>
 </html>
