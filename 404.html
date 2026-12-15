@@ -112,21 +112,22 @@
         }
     </style>
 
-    <script>
-        const redirects = {
-            "/contact-us": "/pages/contact.html",
-            "/book-a-session": "/pages/book-a-session.html",
-            "/education-programs/student-programs/p2-program-for-years-r-10": "/pages/pursuing-peace.html"
-            "/about-us/about-the-abraham-institute": "/pages/about.html"
-        };
+   <script>
+    const redirects = {
+        "/contact-us": "/pages/contact.html",
+        "/book-a-session": "/pages/book-a-session.html",
+        "/education-programs/student-programs/p2-program-for-years-r-10": "/pages/pursuing-peace.html"
+    };
 
-        const currentPath = window.location.pathname.replace(/\/$/, "");
-        const destination = redirects[currentPath];
+    const currentPath = decodeURIComponent(window.location.pathname)
+        .replace(/\/+$/, "");
 
-        if (destination) {
-            window.location.replace(destination);
-        }
-    </script>
+    const destination = redirects[currentPath];
+
+    if (destination) {
+        window.location.replace(destination);
+    }
+</script>
 </head>
 
 <body>
