@@ -383,6 +383,84 @@ footer {
     }
 }
 
+/* GALLERY CATEGORY BUTTONS */
+.gallery-category {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    text-align: left;
+    font: inherit;
+    background: #fff;
+    cursor: pointer;
+}
+
+.gallery-category:focus-visible {
+    outline: 3px solid #b18a53;
+    outline-offset: 4px;
+}
+
+/* GALLERY COMING SOON LABEL */
+.gallery-coming-soon {
+    display: inline-block;
+    margin-top: 8px;
+    color: #b18a53;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* GALLERY SLIDESHOW MODAL */
+.gallery-modal-content {
+    background: #09182a;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+}
+
+.gallery-modal-content .modal-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.gallery-modal-content .modal-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    color: #fff;
+    font-size: 14px;
+}
+
+.gallery-modal-content .modal-body {
+    padding: 0;
+}
+
+.gallery-modal-content .carousel {
+    background: #09182a;
+}
+
+.gallery-carousel-image {
+    display: block;
+    width: 100%;
+    height: 75vh;
+    max-height: 750px;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+.gallery-modal-content .carousel-control-prev,
+.gallery-modal-content .carousel-control-next {
+    width: 10%;
+}
+
+@media (max-width: 576px) {
+    .gallery-carousel-image {
+        height: 55vh;
+    }
+
+    .gallery-modal-content .carousel-control-prev,
+    .gallery-modal-content .carousel-control-next {
+        width: 15%;
+    }
+}
+
+
 /* =====================================
    CONTACT PAGE
 ===================================== */
