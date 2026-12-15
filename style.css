@@ -687,7 +687,7 @@ footer {
 .site-footer {
     background-color: #0D1829;
     color: #ffffff;
-    padding: 30px 0 45px;
+    padding: 30px 0 0px;
     font-family: 'Poppins', Arial, sans-serif;
     font-size: 18px;
     line-height: 1.7;
@@ -817,7 +817,7 @@ footer {
 
 @media (max-width: 991.98px) {
     .site-footer {
-        padding: 55px 0 40px;
+        padding: 55px 0 0px;
     }
 
     .site-footer .footer-column h3 {
@@ -887,7 +887,15 @@ footer {
     font-weight: 600;
     letter-spacing: 1px;
 }
-
+/* FOOTER COPYRIGHT */
+.site-footer-copyright {
+    text-align: center;
+    color: #c5ced8;
+    font-size: 13px;
+    padding: 20px 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    margin-top: 25px;
+}
 
 /* #region SHARED PROGRAM PAGE STYLES */
 /* ========================================
