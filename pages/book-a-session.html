@@ -129,6 +129,11 @@
             color: #ffffff;
         }
 
+        .booking-submit:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
         .faith-error {
             display: none;
             color: #b02a37;
@@ -136,37 +141,259 @@
             margin-top: 10px;
         }
 
-        /* GOOGLE APPOINTMENT CALENDAR */
+        /* APPOINTMENT BOOKING */
 
         .booking-calendar-intro {
             background: #f4f6f8;
             border-left: 4px solid #b18a53;
             padding: 22px;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
             color: #555;
             line-height: 1.7;
         }
 
-        .booking-calendar-wrapper {
+        .availability-status {
+            margin-top: 12px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .availability-status.error {
+            color: #b02a37;
+        }
+
+        .availability-status.success {
+            color: #276749;
+        }
+
+        /* CUSTOM CALENDAR */
+
+        .calendar-input-group {
+            display: flex;
             width: 100%;
-            overflow: hidden;
-            border: 1px solid #e5e5e5;
+        }
+
+        .calendar-date-display {
+            background: #fff !important;
+            cursor: pointer;
+        }
+
+        .calendar-trigger {
+            background: #10243e;
+            color: #fff;
+            border: 1px solid #10243e;
+            padding: 0 18px;
+            border-radius: 0 3px 3px 0;
+            transition: 0.2s ease;
+        }
+
+        .calendar-trigger:hover {
+            background: #b18a53;
+            border-color: #b18a53;
+        }
+
+        .calendar-picker {
+            display: none;
+            background: #fff;
+            border: 1px solid #d8dce1;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
             border-radius: 4px;
-            background: #ffffff;
+            padding: 20px;
+            margin-top: 10px;
+            max-width: 430px;
+            position: relative;
+            z-index: 20;
         }
 
-        .booking-calendar {
+        .calendar-picker.open {
             display: block;
-            width: 100%;
-            height: 850px;
-            border: 0;
         }
 
-        .booking-calendar-link {
-            display: inline-block;
-            margin-top: 15px;
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .calendar-month-title {
             color: #10243e;
-            font-weight: 600;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .calendar-nav {
+            background: transparent;
+            border: 1px solid #d8dce1;
+            color: #10243e;
+            width: 35px;
+            height: 35px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .calendar-nav:hover:not(:disabled) {
+            background: #10243e;
+            color: #fff;
+        }
+
+        .calendar-nav:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .calendar-weekdays,
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+
+        .calendar-weekdays {
+            margin-bottom: 8px;
+        }
+
+        .calendar-weekdays span {
+            text-align: center;
+            color: #777;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 0;
+        }
+
+        .calendar-day {
+            min-height: 40px;
+            border: 1px solid transparent;
+            background: #f4f6f8;
+            color: #10243e;
+            border-radius: 3px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.15s ease;
+        }
+
+        .calendar-day.available:hover {
+            background: #10243e;
+            color: #fff;
+        }
+
+        .calendar-day.selected {
+            background: #b18a53;
+            border-color: #b18a53;
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .calendar-day.unavailable {
+            background: #eeeeee;
+            color: #b8b8b8;
+            border-color: #eeeeee;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+
+        .calendar-day.today:not(.selected) {
+            border: 1px solid #b18a53;
+        }
+
+        .calendar-day.empty {
+            background: transparent;
+            border-color: transparent;
+            cursor: default;
+        }
+
+        .calendar-day:disabled {
+            opacity: 1;
+        }
+
+        .calendar-loading {
+            color: #777;
+            font-size: 13px;
+            text-align: center;
+            padding: 12px 0 0;
+        }
+
+        .calendar-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 17px;
+            padding-top: 14px;
+            border-top: 1px solid #eee;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .calendar-legend span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-square {
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+            display: inline-block;
+        }
+
+        .legend-available {
+            background: #f4f6f8;
+            border: 1px solid #cbd2da;
+        }
+
+        .legend-unavailable {
+            background: #eeeeee;
+            border: 1px solid #ddd;
+        }
+
+        .legend-selected {
+            background: #b18a53;
+        }
+
+        .appointment-summary {
+            background: #f4f6f8;
+            border-left: 4px solid #b18a53;
+            padding: 20px;
+            margin-top: 22px;
+            color: #444;
+            display: none;
+        }
+
+        .appointment-summary strong {
+            color: #10243e;
+        }
+
+        .booking-error {
+            display: none;
+            background: #f8d7da;
+            border-left: 4px solid #b02a37;
+            color: #842029;
+            padding: 15px 18px;
+            margin-bottom: 22px;
+        }
+
+        .booking-success {
+            display: none;
+            background: #f4f6f8;
+            border-top: 4px solid #b18a53;
+            padding: 45px 25px;
+            text-align: center;
+        }
+
+        .booking-success h2 {
+            color: #10243e;
+        }
+
+        .booking-success p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .booking-hidden-iframe {
+            display: none;
         }
 
         @media (max-width: 768px) {
@@ -178,8 +405,13 @@
                 padding: 22px 18px;
             }
 
-            .booking-calendar {
-                height: 950px;
+            .calendar-picker {
+                max-width: 100%;
+                padding: 15px;
+            }
+
+            .calendar-day {
+                min-height: 36px;
             }
         }
     </style>
@@ -187,13 +419,11 @@
 
 <body>
 
-    <!-- SHARED HEADER -->
     <div id="site-header"></div>
-
-    <!-- SOCIAL SIDEBAR -->
     <div id="site-sidebar"></div>
 
     <!-- PAGE HERO -->
+
     <section class="contact-hero">
         <div class="container">
             <p class="contact-eyebrow">GET IN TOUCH</p>
@@ -206,16 +436,17 @@
         </div>
     </section>
 
-    <!-- BOOKING INTRODUCTION -->
+    <!-- INTRODUCTION -->
+
     <section class="contact-intro">
         <div class="container">
             <div class="row justify-content-center text-center">
                 <div class="col-lg-8">
                     <h2>Let's Bring a Program to Your School</h2>
                     <p>
-                        We look forward to working with your school. The booking
-                        calendar below allows you to select an available appointment.
-                        You can then provide us with your school and program details.
+                        We look forward to working with your school. Select an
+                        available appointment and tell us about your school
+                        and program requirements.
                     </p>
                 </div>
             </div>
@@ -223,6 +454,7 @@
     </section>
 
     <!-- BOOKING FORM -->
+
     <main class="container booking-container">
 
         <div class="booking-intro">
@@ -233,8 +465,9 @@
             </p>
 
             <p>
-                Please select your appointment using the Google Calendar booking
-                calendar in Section 5, then complete the remaining details below.
+                Please select your appointment in Section 5 before submitting
+                the completed form. Your appointment and form responses will
+                be submitted together.
             </p>
 
             <p class="booking-required">
@@ -242,19 +475,11 @@
             </p>
         </div>
 
-        <form class="booking-form" id="bookingForm"
-              action="https://formspree.io/f/mvkkyjel"
-              method="POST">
+        <form class="booking-form" id="bookingForm">
 
-            <input type="hidden" name="_subject"
-                   value="New Abraham Institute School Program Booking">
-
-            <input type="hidden" name="_template" value="table">
-
-            <!-- SECTION 1: TEACHER DETAILS -->
+            <!-- SECTION 1 -->
 
             <h2 class="booking-section-title">1. Organising Teacher Details</h2>
-
             <hr class="booking-divider">
 
             <div class="row g-3">
@@ -264,7 +489,7 @@
                         Organising Teacher's First Name *
                     </label>
                     <input type="text" class="form-control"
-                           id="teacherFirstName" name="Teacher First Name" required>
+                           id="teacherFirstName" required>
                 </div>
 
                 <div class="col-md-6">
@@ -272,7 +497,7 @@
                         Organising Teacher's Last Name *
                     </label>
                     <input type="text" class="form-control"
-                           id="teacherLastName" name="Teacher Last Name" required>
+                           id="teacherLastName" required>
                 </div>
 
                 <div class="col-md-6">
@@ -280,7 +505,7 @@
                         Organising Teacher's Email Address *
                     </label>
                     <input type="email" class="form-control"
-                           id="teacherEmail" name="Teacher Email Address" required>
+                           id="teacherEmail" required>
                 </div>
 
                 <div class="col-md-6">
@@ -288,7 +513,7 @@
                         Organising Teacher's Mobile Number *
                     </label>
                     <input type="tel" class="form-control"
-                           id="teacherMobile" name="Teacher Mobile Number" required>
+                           id="teacherMobile" required>
                     <span class="booking-help">
                         For use only on the day of the visit, if necessary.
                     </span>
@@ -296,12 +521,10 @@
 
             </div>
 
-            <!-- SECTION 2: SCHOOL DETAILS -->
+            <!-- SECTION 2 -->
 
             <hr class="booking-divider">
-
             <h2 class="booking-section-title">2. School Details</h2>
-
             <hr class="booking-divider">
 
             <div class="row g-3">
@@ -311,7 +534,7 @@
                         School Name *
                     </label>
                     <input type="text" class="form-control"
-                           id="schoolName" name="School Name" required>
+                           id="schoolName" required>
                 </div>
 
                 <div class="col-md-6">
@@ -319,7 +542,7 @@
                         School Phone Number *
                     </label>
                     <input type="tel" class="form-control"
-                           id="schoolPhone" name="School Phone Number" required>
+                           id="schoolPhone" required>
                 </div>
 
                 <div class="col-12">
@@ -327,68 +550,54 @@
                         School Address *
                     </label>
                     <input type="text" class="form-control"
-                           id="schoolAddress" name="School Address" required>
+                           id="schoolAddress" required>
                 </div>
 
                 <div class="col-12">
-                    <label class="form-label d-block">
-                        School Sector *
-                    </label>
+                    <label class="form-label d-block">School Sector *</label>
 
                     <div class="form-check">
                         <input class="form-check-input" type="radio"
-                               name="School Sector" id="sectorPublic"
+                               name="schoolSector" id="sectorPublic"
                                value="Public" required>
-                        <label class="form-check-label" for="sectorPublic">
-                            Public
-                        </label>
+                        <label class="form-check-label" for="sectorPublic">Public</label>
                     </div>
 
                     <div class="form-check">
                         <input class="form-check-input" type="radio"
-                               name="School Sector" id="sectorIndependent"
+                               name="schoolSector" id="sectorIndependent"
                                value="Independent">
-                        <label class="form-check-label" for="sectorIndependent">
-                            Independent
-                        </label>
+                        <label class="form-check-label" for="sectorIndependent">Independent</label>
                     </div>
 
                     <div class="form-check">
                         <input class="form-check-input" type="radio"
-                               name="School Sector" id="sectorCatholic"
+                               name="schoolSector" id="sectorCatholic"
                                value="Catholic">
-                        <label class="form-check-label" for="sectorCatholic">
-                            Catholic
-                        </label>
+                        <label class="form-check-label" for="sectorCatholic">Catholic</label>
                     </div>
                 </div>
 
             </div>
 
-            <!-- SECTION 3: CLASS DETAILS -->
+            <!-- SECTION 3 -->
 
             <hr class="booking-divider">
-
             <h2 class="booking-section-title">3. Class Details</h2>
-
             <hr class="booking-divider">
 
             <div class="row g-3">
 
                 <div class="col-md-6">
-                    <label class="form-label" for="classSubject">
-                        Class Subject *
-                    </label>
+                    <label class="form-label" for="classSubject">Class Subject *</label>
                     <input type="text" class="form-control"
-                           id="classSubject" name="Class Subject" required>
+                           id="classSubject" required>
                 </div>
 
                 <div class="col-md-6">
-                    <label class="form-label" for="yearLevel">
-                        Year Level *
-                    </label>
+                    <label class="form-label" for="yearLevel">Year Level *</label>
                     <input type="text" class="form-control"
-                           id="yearLevel" name="Year Level" required>
+                           id="yearLevel" required>
                 </div>
 
                 <div class="col-12">
@@ -396,7 +605,6 @@
                         How many classes and students are going to take part in each session? *
                     </label>
                     <textarea class="form-control" id="classNumbers"
-                              name="Classes and Student Numbers"
                               rows="1" required></textarea>
                 </div>
 
@@ -405,18 +613,15 @@
                         How many adults will be involved? *
                     </label>
                     <input type="number" class="form-control"
-                           id="adultNumbers" name="Number of Adults"
-                           min="1" required>
+                           id="adultNumbers" min="1" required>
                 </div>
 
             </div>
 
-            <!-- SECTION 4: PROGRAM REQUIREMENTS -->
+            <!-- SECTION 4 -->
 
             <hr class="booking-divider">
-
             <h2 class="booking-section-title">4. Program Requirements</h2>
-
             <hr class="booking-divider">
 
             <div class="row g-3">
@@ -428,7 +633,7 @@
 
                     <div class="form-check">
                         <input class="form-check-input" type="radio"
-                               name="Program Focus" id="programP2"
+                               name="programFocus" id="programP2"
                                value="P2 Program for Years R-10" required>
                         <label class="form-check-label" for="programP2">
                             P2 Program for Years R-10
@@ -437,7 +642,7 @@
 
                     <div class="form-check">
                         <input class="form-check-input" type="radio"
-                               name="Program Focus" id="programBBB"
+                               name="programFocus" id="programBBB"
                                value="Believe, Belong and Blossom (BBB)">
                         <label class="form-check-label" for="programBBB">
                             Believe, Belong and Blossom (BBB)
@@ -446,7 +651,7 @@
 
                     <div class="form-check">
                         <input class="form-check-input" type="radio"
-                               name="Program Focus" id="programReligion"
+                               name="programFocus" id="programReligion"
                                value="Religion Studies">
                         <label class="form-check-label" for="programReligion">
                             Religion Studies
@@ -455,7 +660,7 @@
 
                     <div class="form-check">
                         <input class="form-check-input" type="radio"
-                               name="Program Focus" id="programIntercultural"
+                               name="programFocus" id="programIntercultural"
                                value="Intercultural Understanding Partnerships">
                         <label class="form-check-label" for="programIntercultural">
                             Intercultural Understanding Partnerships
@@ -464,7 +669,7 @@
 
                     <div class="form-check">
                         <input class="form-check-input" type="radio"
-                               name="Program Focus" id="programSRM"
+                               name="programFocus" id="programSRM"
                                value="Spiritualities, Religion and Meanings (SRM)">
                         <label class="form-check-label" for="programSRM">
                             Spiritualities, Religion and Meanings (SRM)
@@ -473,7 +678,7 @@
 
                     <div class="form-check">
                         <input class="form-check-input" type="radio"
-                               name="Program Focus" id="programIs"
+                               name="programFocus" id="programIs"
                                value="The Is Have It">
                         <label class="form-check-label" for="programIs">
                             The "I"s Have It
@@ -482,7 +687,7 @@
 
                     <div class="form-check">
                         <input class="form-check-input" type="radio"
-                               name="Program Focus" id="programCHARM"
+                               name="programFocus" id="programCHARM"
                                value="C.H.A.R.M">
                         <label class="form-check-label" for="programCHARM">
                             C.H.A.R.M
@@ -502,20 +707,14 @@
 
                     <div class="form-check">
                         <input class="form-check-input faith-option"
-                               type="checkbox" name="Required Faiths[]"
-                               id="faithIslam" value="Islam">
-                        <label class="form-check-label" for="faithIslam">
-                            Islam
-                        </label>
+                               type="checkbox" id="faithIslam" value="Islam">
+                        <label class="form-check-label" for="faithIslam">Islam</label>
                     </div>
 
                     <div class="form-check">
                         <input class="form-check-input faith-option"
-                               type="checkbox" name="Required Faiths[]"
-                               id="faithJudaism" value="Judaism">
-                        <label class="form-check-label" for="faithJudaism">
-                            Judaism
-                        </label>
+                               type="checkbox" id="faithJudaism" value="Judaism">
+                        <label class="form-check-label" for="faithJudaism">Judaism</label>
                     </div>
 
                     <div class="faith-error" id="faithError">
@@ -525,60 +724,155 @@
 
             </div>
 
-            <!-- SECTION 5: APPOINTMENT BOOKING -->
+            <!-- SECTION 5 -->
 
             <hr class="booking-divider">
-
             <h2 class="booking-section-title">5. Select Your Appointment</h2>
-
             <hr class="booking-divider">
 
             <div class="booking-calendar-intro">
                 <p class="mb-2">
-                    <strong>Choose an available appointment below.</strong>
+                    <strong>Choose your preferred appointment.</strong>
                 </p>
                 <p class="mb-0">
-                    The calendar displays available appointment times. Select
-                    a suitable time and follow Google's booking instructions
-                    to confirm your appointment.
+                    Select a date, the length of appointment you require,
+                    and then choose from the available starting times.
+                    Appointments are available Monday to Thursday.
                 </p>
             </div>
 
-            <div class="booking-calendar-wrapper">
-                <iframe
-                    class="booking-calendar"
-                    src="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ24J0oy64dE9x759QHonCC0thGdSNa01_2x2z7FfRkZue7vX4baNcvUzCdK89m5noRWVxwPuB4w?gv=true"
-                    title="Abraham Institute Appointment Booking"
-                    loading="lazy">
-                </iframe>
-            </div>
+            <div class="row g-3">
 
-            <p class="booking-help">
-                Having trouble viewing the calendar?
-                <a class="booking-calendar-link"
-                   href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ24J0oy64dE9x759QHonCC0thGdSNa01_2x2z7FfRkZue7vX4baNcvUzCdK89m5noRWVxwPuB4w?gv=true"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Open the booking calendar in a new window
-                </a>.
-            </p>
-
-            <div class="row g-3 mt-3">
-                <div class="col-12">
-                    <label class="form-label" for="calendarAppointment">
-                        Appointment Date and Time Selected *
+                <div class="col-md-6">
+                    <label class="form-label" for="appointmentDateDisplay">
+                        Preferred Appointment Date *
                     </label>
-                    <input type="text"
-                           class="form-control"
-                           id="calendarAppointment"
-                           name="Appointment Date and Time Selected"
-                           placeholder="e.g. Tuesday 10 February, 10:00 am"
-                           required>
+
+                    <div class="calendar-input-group">
+                        <input type="text"
+                               class="form-control calendar-date-display"
+                               id="appointmentDateDisplay"
+                               placeholder="Choose a date"
+                               readonly
+                               aria-label="Selected appointment date">
+
+                        <button type="button"
+                                class="calendar-trigger"
+                                id="calendarTrigger"
+                                aria-label="Open appointment calendar"
+                                aria-expanded="false">
+                            <i class="fa-regular fa-calendar-days"></i>
+                        </button>
+                    </div>
+
+                    <input type="hidden" id="appointmentDate">
+
+                    <div class="calendar-picker" id="calendarPicker">
+
+                        <div class="calendar-header">
+                            <button type="button"
+                                    class="calendar-nav"
+                                    id="previousMonth"
+                                    aria-label="Previous month">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
+
+                            <h3 class="calendar-month-title" id="calendarMonthTitle">
+                                Loading...
+                            </h3>
+
+                            <button type="button"
+                                    class="calendar-nav"
+                                    id="nextMonth"
+                                    aria-label="Next month">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+
+                        <div class="calendar-weekdays">
+                            <span>Mon</span>
+                            <span>Tue</span>
+                            <span>Wed</span>
+                            <span>Thu</span>
+                            <span>Fri</span>
+                            <span>Sat</span>
+                            <span>Sun</span>
+                        </div>
+
+                        <div class="calendar-days" id="calendarDays"></div>
+
+                        <div class="calendar-loading"
+                             id="calendarLoading"
+                             aria-live="polite">
+                            Checking available dates...
+                        </div>
+
+                        <div class="calendar-legend">
+                            <span>
+                                <i class="legend-square legend-available"></i>
+                                Available
+                            </span>
+                            <span>
+                                <i class="legend-square legend-unavailable"></i>
+                                Unavailable
+                            </span>
+                            <span>
+                                <i class="legend-square legend-selected"></i>
+                                Selected
+                            </span>
+                        </div>
+
+                    </div>
+
                     <span class="booking-help">
-                        Please enter the date and time you selected in the
-                        Google booking calendar above.
+                        Available dates are shown in the calendar. Grey dates cannot be selected.
                     </span>
                 </div>
+
+                <div class="col-md-6">
+                    <label class="form-label" for="appointmentDuration">
+                        Appointment Length *
+                    </label>
+
+                    <select class="form-select" id="appointmentDuration" required>
+                        <option value="45">45 minutes</option>
+                        <option value="60" selected>60 minutes</option>
+                        <option value="90">90 minutes</option>
+                    </select>
+
+                    <span class="booking-help">
+                        Your appointment will default to 60 minutes.
+                    </span>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label" for="appointmentTime">
+                        Available Starting Time *
+                    </label>
+
+                    <select class="form-select"
+                            id="appointmentTime"
+                            required
+                            disabled>
+                        <option value="">
+                            Select a date and appointment length first
+                        </option>
+                    </select>
+
+                    <div id="availabilityStatus"
+                         class="availability-status"
+                         aria-live="polite">
+                        Please select a date and appointment length to see available times.
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="appointment-summary" id="appointmentSummary">
+                <strong>Your selected appointment</strong>
+                <p class="mb-1 mt-2" id="summaryDate"></p>
+                <p class="mb-1" id="summaryTime"></p>
+                <p class="mb-0" id="summaryDuration"></p>
             </div>
 
             <div class="row g-3 mt-3">
@@ -587,8 +881,7 @@
                         How many sessions are you interested in booking? *
                     </label>
                     <input type="number" class="form-control"
-                           id="sessionCount" name="Number of Sessions"
-                           min="1" required>
+                           id="sessionCount" min="1" required>
                     <span class="booking-help">
                         If you require multiple sessions, please provide
                         further details in the comments section below.
@@ -596,7 +889,7 @@
                 </div>
             </div>
 
-            <!-- SECTION 6: MEDIA PERMISSION -->
+            <!-- SECTION 6 -->
 
             <hr class="booking-divider">
 
@@ -636,14 +929,11 @@
             </div>
 
             <div class="mb-3">
-
-                <label class="form-label d-block">
-                    Please select one option: *
-                </label>
+                <label class="form-label d-block">Please select one option: *</label>
 
                 <div class="form-check">
                     <input class="form-check-input" type="radio"
-                           name="Media Permission" id="mediaYes"
+                           name="mediaPermission" id="mediaYes"
                            value="Yes, I grant permission" required>
                     <label class="form-check-label" for="mediaYes">
                         Yes, I grant permission
@@ -652,21 +942,18 @@
 
                 <div class="form-check">
                     <input class="form-check-input" type="radio"
-                           name="Media Permission" id="mediaNo"
+                           name="mediaPermission" id="mediaNo"
                            value="No, I do not grant permission">
                     <label class="form-check-label" for="mediaNo">
                         No, I do not grant permission
                     </label>
                 </div>
-
             </div>
 
-            <!-- SECTION 7: ENEWS -->
+            <!-- SECTION 7 -->
 
             <hr class="booking-divider">
-
             <h2 class="booking-section-title">7. eNews Subscription</h2>
-
             <hr class="booking-divider">
 
             <div class="mb-4">
@@ -678,7 +965,7 @@
 
                 <div class="form-check">
                     <input class="form-check-input" type="radio"
-                           name="eNews Subscription" id="enewsYes"
+                           name="enewsSubscription" id="enewsYes"
                            value="Yes, I would like to receive information by email"
                            required>
                     <label class="form-check-label" for="enewsYes">
@@ -689,7 +976,7 @@
 
                 <div class="form-check">
                     <input class="form-check-input" type="radio"
-                           name="eNews Subscription" id="enewsNo"
+                           name="enewsSubscription" id="enewsNo"
                            value="No, I would not like to receive information by email">
                     <label class="form-check-label" for="enewsNo">
                         No, I would not like to receive information to my email
@@ -699,12 +986,10 @@
 
             </div>
 
-            <!-- ADDITIONAL INFORMATION -->
+            <!-- SECTION 8 -->
 
             <hr class="booking-divider">
-
             <h2 class="booking-section-title">8. Additional Information</h2>
-
             <hr class="booking-divider">
 
             <div class="mb-4">
@@ -713,38 +998,41 @@
                 </label>
                 <textarea class="form-control"
                           id="additionalInformation"
-                          name="Additional Information"
                           rows="4"
                           placeholder="Please include any additional details, including arrangements for multiple sessions."></textarea>
             </div>
 
-            <!-- SUBMIT -->
+            <!-- FORM ERROR -->
+
+            <div class="booking-error" id="bookingError" role="alert"></div>
 
             <hr class="booking-divider">
 
             <p class="booking-required">
                 Please check that all required information has been completed
-                before submitting your booking enquiry.
+                before submitting your booking.
             </p>
 
-            <button type="submit" class="btn booking-submit">
-                Submit Booking Enquiry
+            <button type="submit" class="btn booking-submit" id="submitBooking">
+                Confirm Booking
             </button>
 
         </form>
 
-        <div id="bookingSuccess" class="text-center p-5"
-             style="display:none; background:#f4f6f8; border-top:4px solid #b18a53;">
+        <!-- SUCCESS MESSAGE -->
 
-            <h2 style="color:#10243e;">Thank You!</h2>
+        <div id="bookingSuccess" class="booking-success">
+
+            <h2>Thank You!</h2>
 
             <p class="mt-3">
-                Your booking enquiry has been successfully submitted.
+                Your appointment has been successfully booked with
+                The Abraham Institute.
             </p>
 
             <p>
-                The Abraham Institute team will review your enquiry
-                and be in touch with you shortly.
+                A confirmation email has been sent to your email address.
+                We look forward to working with your school.
             </p>
 
             <a href="../index.html" class="btn booking-submit mt-3">
@@ -752,12 +1040,20 @@
             </a>
 
         </div>
+
     </main>
 
-    <!-- SHARED FOOTER -->
+    <iframe
+        name="bookingResponseFrame"
+        id="bookingResponseFrame"
+        class="booking-hidden-iframe"
+        title="Booking submission response">
+    </iframe>
+
     <div id="site-footer"></div>
 
-    <!-- LOAD SHARED COMPONENTS -->
+    <!-- SHARED COMPONENTS -->
+
     <script>
         fetch('../components/header.html')
             .then(response => response.text())
@@ -778,18 +1074,907 @@
             });
     </script>
 
-    <!-- VALIDATE FAITH SELECTION AND SUBMIT FORM -->
+    <!-- BOOKING SYSTEM -->
+
     <script>
+        /************************************************
+         * APPS SCRIPT CONFIGURATION
+         ************************************************/
+
+        const BOOKING_API =
+            'https://script.google.com/macros/s/AKfycbzQNpNIMGR_W7h0bmIIE1gJXQIedh4pgQrtcYQ0xjUtfhkVTiDDtcS2w9Tkx1ehvEIJZA/exec';
+
+
+        /************************************************
+         * ELEMENTS
+         ************************************************/
+
         const bookingForm = document.getElementById('bookingForm');
-        const faithOptions = document.querySelectorAll('.faith-option');
-        const faithError = document.getElementById('faithError');
-        const bookingSuccess = document.getElementById('bookingSuccess');
 
-        bookingForm.addEventListener('submit', async function(event) {
+        const appointmentDate =
+            document.getElementById('appointmentDate');
 
+        const appointmentDateDisplay =
+            document.getElementById('appointmentDateDisplay');
+
+        const appointmentDuration =
+            document.getElementById('appointmentDuration');
+
+        const appointmentTime =
+            document.getElementById('appointmentTime');
+
+        const availabilityStatus =
+            document.getElementById('availabilityStatus');
+
+        const appointmentSummary =
+            document.getElementById('appointmentSummary');
+
+        const bookingError =
+            document.getElementById('bookingError');
+
+        const bookingSuccess =
+            document.getElementById('bookingSuccess');
+
+        const submitButton =
+            document.getElementById('submitBooking');
+
+        const faithOptions =
+            document.querySelectorAll('.faith-option');
+
+        const faithError =
+            document.getElementById('faithError');
+
+        const responseFrame =
+            document.getElementById('bookingResponseFrame');
+
+        const calendarPicker =
+            document.getElementById('calendarPicker');
+
+        const calendarTrigger =
+            document.getElementById('calendarTrigger');
+
+        const calendarDays =
+            document.getElementById('calendarDays');
+
+        const calendarMonthTitle =
+            document.getElementById('calendarMonthTitle');
+
+        const calendarLoading =
+            document.getElementById('calendarLoading');
+
+        const previousMonthButton =
+            document.getElementById('previousMonth');
+
+        const nextMonthButton =
+            document.getElementById('nextMonth');
+
+
+        /************************************************
+         * ADELAIDE DATE HELPERS
+         ************************************************/
+
+        function getAdelaideToday() {
+            const parts = new Intl.DateTimeFormat('en-CA', {
+                timeZone: 'Australia/Adelaide',
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit'
+            }).formatToParts(new Date());
+
+            const values = {};
+
+            parts.forEach(part => {
+                values[part.type] = part.value;
+            });
+
+            return `${values.year}-${values.month}-${values.day}`;
+        }
+
+
+        function dateToMonthString(date) {
+            return date.getFullYear() + '-' +
+                String(date.getMonth() + 1).padStart(2, '0');
+        }
+
+
+        function dateStringToObject(dateString) {
+            const parts = dateString.split('-').map(Number);
+
+            return new Date(
+                parts[0],
+                parts[1] - 1,
+                parts[2],
+                12
+            );
+        }
+
+
+        function formatDateForDisplay(dateString) {
+            return dateStringToObject(dateString).toLocaleDateString(
+                'en-AU',
+                {
+                    weekday: 'long',
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                }
+            );
+        }
+
+
+        function formatTimeForDisplay(timeString) {
+            const parts = timeString.split(':').map(Number);
+
+            const date = new Date();
+            date.setHours(parts[0], parts[1], 0, 0);
+
+            return date.toLocaleTimeString('en-AU', {
+                hour: 'numeric',
+                minute: '2-digit',
+                hour12: true
+            });
+        }
+
+
+        /************************************************
+         * JSONP REQUEST HELPER
+         ************************************************/
+
+        let jsonpCounter = 0;
+
+        function requestBookingData(parameters) {
+            return new Promise((resolve, reject) => {
+                const callbackName =
+                    'abrahamBookingCallback_' + (++jsonpCounter);
+
+                const script = document.createElement('script');
+
+                const query = new URLSearchParams({
+                    ...parameters,
+                    callback: callbackName,
+                    _: Date.now().toString()
+                });
+
+                let completed = false;
+
+                function cleanup() {
+                    delete window[callbackName];
+                    script.remove();
+                    clearTimeout(timeout);
+                }
+
+                const timeout = setTimeout(() => {
+                    if (completed) return;
+
+                    completed = true;
+                    cleanup();
+
+                    reject(new Error('The booking calendar did not respond in time.'));
+                }, 20000);
+
+                window[callbackName] = function(result) {
+                    if (completed) return;
+
+                    completed = true;
+                    cleanup();
+
+                    if (!result || !result.success) {
+                        reject(new Error(
+                            result && result.message
+                                ? result.message
+                                : 'Unable to retrieve booking availability.'
+                        ));
+                        return;
+                    }
+
+                    resolve(result);
+                };
+
+                script.onerror = function() {
+                    if (completed) return;
+
+                    completed = true;
+                    cleanup();
+
+                    reject(new Error('Unable to connect to the booking calendar.'));
+                };
+
+                script.src = BOOKING_API + '?' + query.toString();
+
+                document.body.appendChild(script);
+            });
+        }
+
+
+        /************************************************
+         * CUSTOM CALENDAR
+         ************************************************/
+
+        let calendarMonth = dateStringToObject(getAdelaideToday());
+        calendarMonth.setDate(1);
+
+        let selectedDate = '';
+
+        let calendarRequestNumber = 0;
+
+        let monthAvailableDates = new Set();
+
+        let calendarIsLoading = false;
+
+
+        function showCalendar() {
+            calendarPicker.classList.add('open');
+
+            calendarTrigger.setAttribute('aria-expanded', 'true');
+
+            refreshCalendarAvailability();
+        }
+
+
+        function hideCalendar() {
+            calendarPicker.classList.remove('open');
+
+            calendarTrigger.setAttribute('aria-expanded', 'false');
+        }
+
+
+        calendarTrigger.addEventListener('click', function() {
+            if (calendarPicker.classList.contains('open')) {
+                hideCalendar();
+            } else {
+                showCalendar();
+            }
+        });
+
+
+        appointmentDateDisplay.addEventListener('click', showCalendar);
+
+
+        document.addEventListener('click', function(event) {
+            const clickedInsideCalendar =
+                calendarPicker.contains(event.target) ||
+                calendarTrigger.contains(event.target) ||
+                appointmentDateDisplay.contains(event.target);
+
+            if (!clickedInsideCalendar) {
+                hideCalendar();
+            }
+        });
+
+
+        previousMonthButton.addEventListener('click', function() {
+            calendarMonth.setMonth(calendarMonth.getMonth() - 1);
+            calendarMonth.setDate(1);
+
+            refreshCalendarAvailability();
+        });
+
+
+        nextMonthButton.addEventListener('click', function() {
+            calendarMonth.setMonth(calendarMonth.getMonth() + 1);
+            calendarMonth.setDate(1);
+
+            refreshCalendarAvailability();
+        });
+
+
+        function renderCalendar() {
+            const year = calendarMonth.getFullYear();
+            const monthIndex = calendarMonth.getMonth();
+
+            const monthString = dateToMonthString(calendarMonth);
+
+            calendarMonthTitle.textContent =
+                calendarMonth.toLocaleDateString('en-AU', {
+                    month: 'long',
+                    year: 'numeric'
+                });
+
+            const currentMonth = dateToMonthString(
+                dateStringToObject(getAdelaideToday())
+            );
+
+            previousMonthButton.disabled =
+                monthString <= currentMonth;
+
+            calendarDays.innerHTML = '';
+
+            const firstDay = new Date(year, monthIndex, 1);
+
+            const daysInMonth = new Date(
+                year,
+                monthIndex + 1,
+                0
+            ).getDate();
+
+            // Convert Sunday-first JavaScript indexing
+            // to Monday-first calendar positioning.
+            const startingOffset = (firstDay.getDay() + 6) % 7;
+
+            for (let i = 0; i < startingOffset; i++) {
+                const empty = document.createElement('span');
+                empty.className = 'calendar-day empty';
+                calendarDays.appendChild(empty);
+            }
+
+            const today = getAdelaideToday();
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateString =
+                    monthString + '-' + String(day).padStart(2, '0');
+
+                const dateObject = new Date(year, monthIndex, day);
+
+                const weekday = dateObject.getDay();
+
+                const isPast = dateString < today;
+
+                const isWeekend = weekday === 0 || weekday === 5 || weekday === 6;
+
+                const isAvailable =
+                    monthAvailableDates.has(dateString);
+
+                const button = document.createElement('button');
+
+                button.type = 'button';
+                button.className = 'calendar-day';
+                button.textContent = day;
+
+                if (dateString === today) {
+                    button.classList.add('today');
+                }
+
+                if (dateString === selectedDate) {
+                    button.classList.add('selected');
+                }
+
+                if (calendarIsLoading) {
+                    button.disabled = true;
+                    button.classList.add('unavailable');
+                } else if (isPast || isWeekend || !isAvailable) {
+                    button.disabled = true;
+                    button.classList.add('unavailable');
+                } else {
+                    button.classList.add('available');
+
+                    button.addEventListener('click', function() {
+                        chooseAppointmentDate(dateString);
+                    });
+                }
+
+                calendarDays.appendChild(button);
+            }
+
+            nextMonthButton.disabled = false;
+        }
+
+
+        async function refreshCalendarAvailability() {
+            const requestNumber = ++calendarRequestNumber;
+
+            const monthString = dateToMonthString(calendarMonth);
+            const duration = appointmentDuration.value;
+
+            calendarIsLoading = true;
+
+            monthAvailableDates = new Set();
+
+            calendarLoading.textContent = 'Checking available dates...';
+            calendarLoading.style.display = 'block';
+
+            renderCalendar();
+
+            try {
+                const result = await requestBookingData({
+                    month: monthString,
+                    duration: duration
+                });
+
+                if (requestNumber !== calendarRequestNumber) {
+                    return;
+                }
+
+                monthAvailableDates = new Set(
+                    result.availableDates || []
+                );
+
+                calendarIsLoading = false;
+
+                calendarLoading.textContent =
+                    monthAvailableDates.size > 0
+                        ? 'Select an available date.'
+                        : 'No available appointments this month.';
+
+                // If the selected date is no longer available
+                // for the chosen duration, clear it.
+                if (
+                    selectedDate &&
+                    selectedDate.substring(0, 7) === monthString &&
+                    !monthAvailableDates.has(selectedDate)
+                ) {
+                    clearSelectedDate();
+
+                    showAvailabilityMessage(
+                        'That date no longer has an available appointment for this length. Please select another date.',
+                        'error'
+                    );
+                }
+
+                renderCalendar();
+
+            } catch (error) {
+                if (requestNumber !== calendarRequestNumber) {
+                    return;
+                }
+
+                calendarIsLoading = false;
+
+                calendarLoading.textContent =
+                    'Unable to check dates. Please try again.';
+
+                renderCalendar();
+
+                console.error(error);
+            }
+        }
+
+
+        function chooseAppointmentDate(dateString) {
+            selectedDate = dateString;
+
+            appointmentDate.value = dateString;
+
+            appointmentDateDisplay.value =
+                formatDateForDisplay(dateString);
+
+            hideCalendar();
+
+            loadAvailability();
+        }
+
+
+        function clearSelectedDate() {
+            selectedDate = '';
+
+            appointmentDate.value = '';
+
+            appointmentDateDisplay.value = '';
+
+            resetAppointmentSelection();
+        }
+
+
+        /************************************************
+         * DAILY APPOINTMENT AVAILABILITY
+         ************************************************/
+
+        let availabilityRequestNumber = 0;
+
+        let selectedAppointment = null;
+
+
+        function resetAppointmentSelection() {
+            selectedAppointment = null;
+
+            appointmentTime.innerHTML =
+                '<option value="">Select a date and appointment length first</option>';
+
+            appointmentTime.disabled = true;
+
+            appointmentSummary.style.display = 'none';
+        }
+
+
+        function showAvailabilityMessage(message, type = '') {
+            availabilityStatus.textContent = message;
+
+            availabilityStatus.className =
+                'availability-status' + (type ? ' ' + type : '');
+        }
+
+
+        async function loadAvailability() {
+            const date = appointmentDate.value;
+            const duration = appointmentDuration.value;
+
+            const requestNumber = ++availabilityRequestNumber;
+
+            resetAppointmentSelection();
+
+            if (!date || !duration) {
+                showAvailabilityMessage(
+                    'Please select a date and appointment length to see available times.'
+                );
+                return;
+            }
+
+            if (date < getAdelaideToday()) {
+                showAvailabilityMessage(
+                    'Please select today or a future date.',
+                    'error'
+                );
+                return;
+            }
+
+            showAvailabilityMessage('Checking available appointment times...');
+
+            try {
+                const result = await requestBookingData({
+                    date: date,
+                    duration: duration
+                });
+
+                if (requestNumber !== availabilityRequestNumber) {
+                    return;
+                }
+
+                const times = result.availableTimes || [];
+
+                appointmentTime.innerHTML = '';
+
+                const placeholder = document.createElement('option');
+                placeholder.value = '';
+                placeholder.textContent = 'Choose an available start time';
+
+                appointmentTime.appendChild(placeholder);
+
+                if (times.length === 0) {
+                    appointmentTime.disabled = true;
+
+                    showAvailabilityMessage(
+                        'There are no available appointments for this date and duration. Please choose another date or appointment length.',
+                        'error'
+                    );
+
+                    return;
+                }
+
+                times.forEach(time => {
+                    const option = document.createElement('option');
+
+                    option.value = time;
+                    option.textContent = formatTimeForDisplay(time);
+
+                    appointmentTime.appendChild(option);
+                });
+
+                appointmentTime.disabled = false;
+
+                showAvailabilityMessage(
+                    times.length + ' available starting times found. Please select one.',
+                    'success'
+                );
+
+            } catch (error) {
+                if (requestNumber !== availabilityRequestNumber) {
+                    return;
+                }
+
+                appointmentTime.disabled = true;
+
+                showAvailabilityMessage(
+                    error.message || 'Unable to retrieve availability.',
+                    'error'
+                );
+            }
+        }
+
+
+        /************************************************
+         * APPOINTMENT LENGTH CHANGES
+         ************************************************/
+
+        appointmentDuration.addEventListener('change', function() {
+            resetAppointmentSelection();
+
+            if (selectedDate) {
+                loadAvailability();
+            }
+
+            if (calendarPicker.classList.contains('open')) {
+                refreshCalendarAvailability();
+            }
+        });
+
+
+        /************************************************
+         * APPOINTMENT SUMMARY
+         ************************************************/
+
+        function updateAppointmentSummary() {
+            if (
+                !appointmentDate.value ||
+                !appointmentDuration.value ||
+                !appointmentTime.value
+            ) {
+                appointmentSummary.style.display = 'none';
+                selectedAppointment = null;
+                return;
+            }
+
+            const duration = Number(appointmentDuration.value);
+            const startTime = appointmentTime.value;
+
+            const parts = startTime.split(':').map(Number);
+
+            const startMinutes = parts[0] * 60 + parts[1];
+            const endMinutes = startMinutes + duration;
+
+            const endTime =
+                String(Math.floor(endMinutes / 60)).padStart(2, '0') +
+                ':' +
+                String(endMinutes % 60).padStart(2, '0');
+
+            selectedAppointment = {
+                date: appointmentDate.value,
+                time: startTime,
+                duration: duration
+            };
+
+            document.getElementById('summaryDate').textContent =
+                'Date: ' + formatDateForDisplay(appointmentDate.value);
+
+            document.getElementById('summaryTime').textContent =
+                'Time: ' + formatTimeForDisplay(startTime) +
+                ' – ' + formatTimeForDisplay(endTime);
+
+            document.getElementById('summaryDuration').textContent =
+                'Appointment length: ' + duration + ' minutes';
+
+            appointmentSummary.style.display = 'block';
+        }
+
+
+        appointmentTime.addEventListener('change', updateAppointmentSummary);
+
+
+        /************************************************
+         * FAITH VALIDATION
+         ************************************************/
+
+        faithOptions.forEach(option => {
+            option.addEventListener('change', function() {
+                const selected = Array.from(faithOptions)
+                    .some(item => item.checked);
+
+                if (selected) {
+                    faithError.style.display = 'none';
+                }
+            });
+        });
+
+
+        /************************************************
+         * GET RADIO VALUE
+         ************************************************/
+
+        function getRadioValue(name) {
+            const selected = document.querySelector(
+                'input[name="' + name + '"]:checked'
+            );
+
+            return selected ? selected.value : '';
+        }
+
+
+        /************************************************
+         * BUILD COMPLETE BOOKING PAYLOAD
+         ************************************************/
+
+        function buildBookingPayload() {
+            const firstName =
+                document.getElementById('teacherFirstName').value.trim();
+
+            const lastName =
+                document.getElementById('teacherLastName').value.trim();
+
+            const teacherEmail =
+                document.getElementById('teacherEmail').value.trim();
+
+            const schoolName =
+                document.getElementById('schoolName').value.trim();
+
+            const requiredFaiths = Array.from(faithOptions)
+                .filter(option => option.checked)
+                .map(option => option.value);
+
+            return {
+                teacherName: firstName + ' ' + lastName,
+                teacherEmail: teacherEmail,
+                schoolName: schoolName,
+
+                date: selectedAppointment.date,
+                time: selectedAppointment.time,
+                duration: selectedAppointment.duration,
+
+                details: {
+                    teacherFirstName: firstName,
+                    teacherLastName: lastName,
+                    teacherEmail: teacherEmail,
+
+                    teacherMobile:
+                        document.getElementById('teacherMobile').value.trim(),
+
+                    schoolName: schoolName,
+
+                    schoolPhone:
+                        document.getElementById('schoolPhone').value.trim(),
+
+                    schoolAddress:
+                        document.getElementById('schoolAddress').value.trim(),
+
+                    schoolSector:
+                        getRadioValue('schoolSector'),
+
+                    classSubject:
+                        document.getElementById('classSubject').value.trim(),
+
+                    yearLevel:
+                        document.getElementById('yearLevel').value.trim(),
+
+                    classNumbers:
+                        document.getElementById('classNumbers').value.trim(),
+
+                    adultNumbers:
+                        document.getElementById('adultNumbers').value,
+
+                    programFocus:
+                        getRadioValue('programFocus'),
+
+                    requiredFaiths: requiredFaiths,
+
+                    appointmentDate:
+                        selectedAppointment.date,
+
+                    appointmentTime:
+                        selectedAppointment.time,
+
+                    appointmentDuration:
+                        selectedAppointment.duration + ' minutes',
+
+                    sessionCount:
+                        document.getElementById('sessionCount').value,
+
+                    mediaPermission:
+                        getRadioValue('mediaPermission'),
+
+                    enewsSubscription:
+                        getRadioValue('enewsSubscription'),
+
+                    additionalInformation:
+                        document.getElementById('additionalInformation').value.trim()
+                }
+            };
+        }
+
+
+        /************************************************
+         * SUBMIT BOOKING THROUGH HIDDEN IFRAME
+         ************************************************/
+
+        let bookingSubmitting = false;
+
+        let submissionForm = null;
+
+
+        function showBookingError(message) {
+            bookingError.textContent = message;
+            bookingError.style.display = 'block';
+
+            bookingError.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+        }
+
+
+        function setSubmitting(isSubmitting) {
+            bookingSubmitting = isSubmitting;
+
+            submitButton.disabled = isSubmitting;
+
+            submitButton.textContent = isSubmitting
+                ? 'Submitting Booking...'
+                : 'Confirm Booking';
+        }
+
+
+        function submitToAppsScript(payload) {
+            const temporaryForm = document.createElement('form');
+
+            temporaryForm.method = 'POST';
+            temporaryForm.action = BOOKING_API;
+            temporaryForm.target = 'bookingResponseFrame';
+            temporaryForm.style.display = 'none';
+
+            const payloadInput = document.createElement('input');
+
+            payloadInput.type = 'hidden';
+            payloadInput.name = 'payload';
+            payloadInput.value = JSON.stringify(payload);
+
+            temporaryForm.appendChild(payloadInput);
+
+            document.body.appendChild(temporaryForm);
+
+            submissionForm = temporaryForm;
+
+            temporaryForm.submit();
+        }
+
+
+        /************************************************
+         * RECEIVE APPS SCRIPT RESPONSE
+         ************************************************/
+
+        window.addEventListener('message', function(event) {
+
+    const result = event.data;
+
+    if (
+        !result ||
+        result.type !== 'abrahamBookingResult'
+    ) {
+        return;
+    }
+
+    if (!bookingSubmitting) {
+        return;
+    }
+
+    if (submissionForm) {
+        submissionForm.remove();
+        submissionForm = null;
+    }
+
+    if (result.success) {
+
+        bookingForm.style.display = 'none';
+        bookingSuccess.style.display = 'block';
+
+        const successMessages =
+            bookingSuccess.querySelectorAll('p');
+
+        successMessages[0].textContent =
+            'Your appointment at ' +
+            document.getElementById('schoolName').value.trim() +
+            ' has been successfully booked.';
+
+        successMessages[1].textContent =
+            result.message ||
+            'A confirmation email has been sent to your email address.';
+
+        bookingSuccess.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+        });
+
+    } else {
+
+        setSubmitting(false);
+
+        showBookingError(
+            result.message ||
+            'We could not complete your booking. Please try again.'
+        );
+    }
+});
+
+
+        /************************************************
+         * MAIN FORM SUBMISSION
+         ************************************************/
+
+        bookingForm.addEventListener('submit', function(event) {
             event.preventDefault();
 
-            // Check that at least one faith has been selected
+            bookingError.style.display = 'none';
+
+            if (bookingSubmitting) {
+                return;
+            }
+
+            // Check at least one faith.
             const faithSelected = Array.from(faithOptions)
                 .some(option => option.checked);
 
@@ -801,65 +1986,65 @@
 
             faithError.style.display = 'none';
 
-            const submitButton = bookingForm.querySelector(
-                'button[type="submit"]'
-            );
+            // Confirm appointment selection.
+            if (
+                !selectedAppointment ||
+                !appointmentDate.value ||
+                !appointmentDuration.value ||
+                !appointmentTime.value
+            ) {
+                showBookingError(
+                    'Please select an appointment date, length and available starting time.'
+                );
 
-            submitButton.disabled = true;
-            submitButton.textContent = 'Submitting...';
-
-            try {
-
-                const response = await fetch(bookingForm.action, {
-                    method: 'POST',
-                    body: new FormData(bookingForm),
-                    headers: {
-                        'Accept': 'application/json'
-                    }
-                });
-
-                if (response.ok) {
-
-                    bookingForm.style.display = 'none';
-                    bookingSuccess.style.display = 'block';
-
-                    bookingSuccess.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'center'
-                    });
-
-                } else {
-
-                    alert('There was a problem submitting your enquiry. Please try again.');
-
-                    submitButton.disabled = false;
-                    submitButton.textContent = 'Submit Booking Enquiry';
-
-                }
-
-            } catch (error) {
-
-                alert('Unable to submit your enquiry. Please check your internet connection and try again.');
-
-                submitButton.disabled = false;
-                submitButton.textContent = 'Submit Booking Enquiry';
-
+                calendarTrigger.focus();
+                return;
             }
 
+            // Ensure the selected appointment matches
+            // the current date, duration and time controls.
+            if (
+                selectedAppointment.date !== appointmentDate.value ||
+                selectedAppointment.duration !== Number(appointmentDuration.value) ||
+                selectedAppointment.time !== appointmentTime.value
+            ) {
+                resetAppointmentSelection();
+
+                showBookingError(
+                    'Your appointment selection has changed. Please select an available time again.'
+                );
+
+                return;
+            }
+
+            if (!bookingForm.reportValidity()) {
+                return;
+            }
+
+            const payload = buildBookingPayload();
+
+            setSubmitting(true);
+
+            try {
+                submitToAppsScript(payload);
+            } catch (error) {
+                console.error(error);
+
+                setSubmitting(false);
+
+                showBookingError(
+                    'Unable to submit your booking. Please check your internet connection and try again.'
+                );
+            }
         });
 
-        faithOptions.forEach(option => {
-            option.addEventListener('change', function() {
 
-                const faithSelected = Array.from(faithOptions)
-                    .some(option => option.checked);
+        /************************************************
+         * INITIALISE CALENDAR
+         ************************************************/
 
-                if (faithSelected) {
-                    faithError.style.display = 'none';
-                }
+        renderCalendar();
 
-            });
-        });
     </script>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
