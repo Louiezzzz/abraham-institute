@@ -116,28 +116,49 @@
     </section>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
 <script>
-fetch('components/header.html')
-    .then(response => {
-        if (!response.ok) throw new Error('Header could not be loaded');
-        return response.text();
-    })
-    .then(html => {
-        document.getElementById('site-header').innerHTML = html;
-    })
-    .catch(error => console.error(error));
+    // DETECT WEBSITE LOCATION
+    const isHomePage = window.location.pathname.endsWith('/abraham-institute/') ||
+                       window.location.pathname.endsWith('/abraham-institute/index.html');
 
-     fetch('components/footer.html')
-    .then(response => response.text())
-    .then(data => {
-        document.body.insertAdjacentHTML('beforeend', data);
-    });
+    // LOAD HEADER
+    fetch(isHomePage ? 'components/header.html' : '../components/header.html')
+        .then(response => {
+            if (!response.ok) throw new Error('Header could not be loaded');
+            return response.text();
+        })
+        .then(html => {
+            document.getElementById('site-header').innerHTML = html;
 
-    fetch('components/sidebar.html')
-    .then(response => response.text())
-    .then(data => {
-        document.body.insertAdjacentHTML('beforeend', data);
-    });
+            // ADJUST HEADER LINKS
+            const prefix = isHomePage ? '' : '../';
+
+            document.querySelectorAll('#site-header a').forEach(link => {
+                const href = link.getAttribute('href');
+
+                if (href && href.startsWith('../')) {
+                    link.setAttribute('href', prefix + href.substring(3));
+                } else if (href === '/index.html') {
+                    link.setAttribute('href', prefix + 'index.html');
+                }
+            });
+        })
+        .catch(error => console.error(error));
+
+    // LOAD FOOTER
+    fetch(isHomePage ? 'components/footer.html' : '../components/footer.html')
+        .then(response => response.text())
+        .then(data => {
+            document.body.insertAdjacentHTML('beforeend', data);
+        });
+
+    // LOAD SIDEBAR
+    fetch(isHomePage ? 'components/sidebar.html' : '../components/sidebar.html')
+        .then(response => response.text())
+        .then(data => {
+            document.body.insertAdjacentHTML('beforeend', data);
+        });
 </script>
 </body>
 </html>
