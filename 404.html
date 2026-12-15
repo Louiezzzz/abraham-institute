@@ -3,24 +3,162 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Page moved – The Abraham Institute</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found | The Abraham Institute</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+            font-family: Arial, sans-serif;
+            background: #10243e;
+            color: #263447;
+            text-align: center;
+        }
+
+        .error-container {
+            width: 100%;
+            max-width: 650px;
+            background: #ffffff;
+            padding: 55px 40px;
+            border-radius: 8px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            width: 190px;
+            max-width: 80%;
+            height: auto;
+            margin-bottom: 30px;
+        }
+
+        .gold-line {
+            width: 65px;
+            height: 3px;
+            background: #b99a5b;
+            margin: 0 auto 28px;
+        }
+
+        .error-code {
+            color: #b99a5b;
+            font-size: 64px;
+            font-weight: 700;
+            line-height: 1;
+            margin: 0 0 15px;
+        }
+
+        h1 {
+            color: #10243e;
+            font-size: 28px;
+            font-weight: 600;
+            margin: 0 0 18px;
+        }
+
+        .message {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #596575;
+            margin: 0 auto 30px;
+            max-width: 470px;
+        }
+
+        .home-button {
+            display: inline-block;
+            background: #10243e;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 14px 30px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: background 0.2s ease;
+        }
+
+        .home-button:hover {
+            background: #b99a5b;
+            color: #ffffff;
+        }
+
+        .footer-text {
+            margin-top: 35px;
+            padding-top: 22px;
+            border-top: 1px solid #e8e8e8;
+            color: #89919b;
+            font-size: 12px;
+            letter-spacing: 0.3px;
+        }
+
+        @media (max-width: 600px) {
+            .error-container {
+                padding: 40px 24px;
+            }
+
+            .error-code {
+                font-size: 54px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+
     <script>
         const redirects = {
             "/contact-us": "/pages/contact.html",
             "/book-a-session": "/pages/book-a-session.html",
-            "/education-programs/student-programs/p2-program-for-years-r-10": "/pages/pursuing-peace.html",
+            "/education-programs/student-programs/p2-program-for-years-r-10": "/pages/pursuing-peace.html"
             "/about-us/about-the-abraham-institute": "/pages/about.html"
         };
 
-        const destination = redirects[window.location.pathname.replace(/\/$/, "")];
+        const currentPath = window.location.pathname.replace(/\/$/, "");
+        const destination = redirects[currentPath];
 
         if (destination) {
             window.location.replace(destination);
         }
     </script>
 </head>
+
 <body>
-    <h1>Page not found</h1>
-    <p>This page may have moved. Please visit our <a href="/">homepage</a>.</p>
+
+    <main class="error-container">
+
+        <img
+            src="https://mcusercontent.com/76039bf99321fcd74365a99af/images/6f09d06a-045f-92c4-1b90-990443af40e9.png"
+            alt="The Abraham Institute"
+            class="logo"
+        >
+
+        <div class="gold-line"></div>
+
+        <p class="error-code">404</p>
+
+        <h1>Page Not Found</h1>
+
+        <p class="message">
+            We're sorry, but the page you're looking for
+            doesn't seem to exist or may have moved.
+            You can return to our homepage and continue
+            exploring.
+        </p>
+
+        <a href="/" class="home-button">RETURN TO HOMEPAGE</a>
+
+        <div class="footer-text">
+            © 2026 The Abraham Institute. All rights reserved.
+        </div>
+
+    </main>
+
 </body>
 </html>
