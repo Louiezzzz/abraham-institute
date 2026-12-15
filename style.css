@@ -459,7 +459,33 @@ footer {
         width: 15%;
     }
 }
+/* GALLERY MODAL - KEEP ABOVE SITE NAVIGATION */
+#galleryModal {
+    z-index: 20000 !important;
+}
 
+.modal-backdrop {
+    z-index: 19990 !important;
+}
+
+/* MOBILE GALLERY SLIDESHOW */
+@media (max-width: 768px) {
+    #galleryModal .modal-dialog {
+        margin: 10px;
+        max-width: none;
+    }
+
+    #galleryModal .gallery-carousel-image {
+        height: 65vh;
+        max-height: 65vh;
+        object-fit: contain;
+    }
+
+    #galleryModal .carousel-control-prev,
+    #galleryModal .carousel-control-next {
+        width: 15%;
+    }
+}
 
 /* =====================================
    CONTACT PAGE
@@ -697,7 +723,7 @@ footer {
     left: 0 !important;
     top: 50% !important;
     transform: translateY(-50%) !important;
-    z-index: 999999 !important;
+    z-index: 1040 !important;
     width: 50px !important;
     display: block !important;
     overflow: visible !important;
